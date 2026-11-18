@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Stock AI Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="logo">
+            <span class="glow-text">QUANTA</span>
+            <span class="subtext">WALL STREET AI</span>
+        </div>
+        <div class="toggle-container">
+            <span id="bot-status-text">Bot Offline</span>
+            <label class="switch">
+                <input type="checkbox" id="bot-toggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
+        <div class="status-indicator" style="display:none;">
+            <div class="dot"></div>
+            <span>Disconnected</span>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Left Column: Bot Activity -->
+        <section class="panel bot-activity-panel">
+            <h2>🤖 Bot Telemetry</h2>
+            <div id="bot-log" class="scroll-container">
+                <div class="placeholder">Waiting for bot deployment...</div>
+            </div>
+        </section>
+
+        <!-- Center Column: Chat -->
+        <section class="panel chat-panel">
+            <div id="chat-history" class="scroll-container">
+                <div class="message ai">
+                    <strong>QUANTA AI:</strong> System initialized. Ready for market queries.
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="chat-input" placeholder="Query market data or sentiment..." autocomplete="off">
+                <button id="send-btn">Send</button>
+            </div>
+        </section>
+
+        <!-- Right Column: Thoughts & Efficiency -->
+        <section class="panel observability-panel">
+            <h2>🧠 Neural State</h2>
+            <div id="thoughts-container" class="scroll-container thoughts-stream">
+                <div class="placeholder">Awaiting query...</div>
+            </div>
+            
+            <div class="metrics-widget">
+                <h3>⚡ Token Efficiency</h3>
+                <div class="metric-grid">
+                    <div class="metric-box">
+                        <span class="label">Prompt</span>
+                        <span class="value" id="metric-prompt">0</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="label">Thoughts</span>
+                        <span class="value" id="metric-thoughts">0</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="label">Candidates</span>
+                        <span class="value" id="metric-candidates">0</span>
+                    </div>
+                    <div class="metric-box highlight">
+                        <span class="label">Total</span>
+                        <span class="value" id="metric-total">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Simple Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
