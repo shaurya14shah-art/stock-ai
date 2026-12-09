@@ -1,10 +1,19 @@
+
+# --- added by Claude: keep secrets, deps and builds out ---
+node_modules/
 .env
 .env.*
 !.env.example
-node_modules/
-venv/
+*.pem
 .venv/
+venv/
 __pycache__/
 .DS_Store
-*.pem
-*.key
+*.log
+dist/
+build/
+release/
+out/
+.godot/
+*.blend1
+.cache/
